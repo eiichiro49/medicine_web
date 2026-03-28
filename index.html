@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おくすり検索アプリ - MedSearch AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="container fade-in">
+        <header>
+            <h1>MedSearch <span class="badge">AI</span></h1>
+            <p>お薬110番の情報を超高速で抽出し、読みやすく整理します</p>
+        </header>
+
+        <div class="search-box glass-effect">
+            <input type="text" id="searchInput" placeholder="薬の名前を入力（例: プレドニン、ロキソニン）" autocomplete="off" />
+            <button id="searchBtn" onclick="performSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>データベースへ安全にアクセスしています...</p>
+            <p class="sub-loading">お待ちください</p>
+        </div>
+
+        <div id="resultCard" class="result-card glass-effect hidden">
+            <h2 id="resultTitle"></h2>
+            <a id="resultUrl" href="" target="_blank" class="result-link hidden">参照元を開く ↗</a>
+            
+            <div id="resultContent" class="markdown-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
